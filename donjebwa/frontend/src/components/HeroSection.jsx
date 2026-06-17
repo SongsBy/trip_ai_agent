@@ -21,14 +21,14 @@ export default function HeroSection({ thrown }) {
       </div>
 
       <h1 className="hero__heading">
-        <span className="hero__heading-line">계획하지 마세요.</span>
-        <span className="hero__heading-line hero__heading-line--accent">그저 운명을 던지세요.</span>
+        <span className="hero__heading-line">어디 갈지, 고민하지 마세요.</span>
+        <span className="hero__heading-line hero__heading-line--accent">주사위만 던지면 코스가 나와요.</span>
       </h1>
 
       <p className="hero__sub">
-        4개의 AI가 혼잡도와 동선을 완벽히 계산합니다.
+        AI 에이전트 4개가 혼잡도와 동선까지 계산해
         <br />
-        당신은 가벼운 마음으로 떠나고, 완벽한 추억 사진만 남기세요.
+        당신에게 딱 맞는 하루 여행 코스를 만들어드려요.
       </p>
 
       <GlowingDie />

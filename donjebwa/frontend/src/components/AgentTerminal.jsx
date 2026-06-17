@@ -388,7 +388,7 @@ export default function AgentTerminal({ request, onReset }) {
         <div className="aterm__result">
           <div className="aterm__result-head">
             <span className="aterm__result-badge">DESTINY CONFIRMED</span>
-            <h3 className="aterm__result-title">{result.region} 운명 코스</h3>
+            <h3 className="aterm__result-title">{result.region} 랜덤 코스</h3>
             <span className="aterm__result-sub">{result.companion}와 함께하는 여정</span>
           </div>
 

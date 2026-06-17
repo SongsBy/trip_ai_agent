@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import './ModeSelectionSection.css';
 import DestinyLevelSelector from './DestinyLevelSelector';
 import KoreaMapDraw, { REGION_NAMES } from './KoreaMapDraw';
@@ -32,6 +32,8 @@ const MOOD_SUGGESTIONS = [
 
 export default function ModeSelectionSection({ onThrow }) {
   const [mode, setMode] = useState(null); // null | 'random' | 'planned'
+  const randomFormRef = useRef(null);     // 랜덤 플로우 폼 — 카드 클릭 시 여기로 자동 스크롤
+  const plannedFormRef = useRef(null);    // 직접 입력 폼 — 카드 클릭 시 여기로 자동 스크롤
 
   // Random path state
   const [destinyLevel, setDestinyLevel] = useState(null); // 1~4
@@ -49,8 +51,12 @@ export default function ModeSelectionSection({ onThrow }) {
     );
 
   const handleRandom = () => {
-    // 바로 던지지 않고 먼저 모험 강도(레벨)를 고르게 한다
+    // 바로 던지지 않고 먼저 모험 강도(레벨)를 고르게 한다.
+    // 펼쳐지는 플로우 폼으로 자동 스크롤 → 다음 단계가 화면 밖에 숨지 않게 한다.
     setMode('random');
+    setTimeout(() => {
+      randomFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 160); // mode-form--open 펼침 트랜지션이 시작된 뒤 스크롤
   };
 
   const handleThrowDestiny = () => {
@@ -73,6 +79,9 @@ export default function ModeSelectionSection({ onThrow }) {
 
   const handlePlanned = () => {
     setMode('planned');
+    setTimeout(() => {
+      plannedFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 160); // mode-form--open 펼침 트랜지션이 시작된 뒤 스크롤
   };
 
   const handleSubmit = () => {
@@ -162,7 +171,7 @@ export default function ModeSelectionSection({ onThrow }) {
       </div>
 
       {/* Inline expanding random flow (Choice A): 누구와 + 언제 입력 → 레벨 설정 */}
-      <div className={`mode-form ${mode === 'random' ? 'mode-form--open' : ''}`}>
+      <div ref={randomFormRef} className={`mode-form ${mode === 'random' ? 'mode-form--open' : ''}`}>
         <div className="mode-form__inner">
           {/* Step 1 — 누구와 떠나는지 */}
           <div className="mode-form__group">
@@ -225,7 +234,7 @@ export default function ModeSelectionSection({ onThrow }) {
       </div>
 
       {/* Inline expanding glassmorphic form (Choice B) */}
-      <div className={`mode-form ${mode === 'planned' ? 'mode-form--open' : ''}`}>
+      <div ref={plannedFormRef} className={`mode-form ${mode === 'planned' ? 'mode-form--open' : ''}`}>
         <div className="mode-form__inner">
           <div className="mode-form__group">
             <span className="mode-form__label">누구와 떠나시나요?</span>
